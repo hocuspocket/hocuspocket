@@ -1,0 +1,20 @@
+name: Idea
+description: Suggest a change to the project.
+body:
+- type: markdown
+  attributes:
+    value: An AI agent may read and label this issue; people decide.
+- type: textarea
+  id: idea
+  attributes:
+    label: What would you change?
+    description: Explain who it helps and why.
+  validations:
+    required: true
+- type: textarea
+  id: evidence
+  attributes:
+    label: What supports the idea?
+    description: Link any examples or say what still needs checking.
+  validations:
+    required: true

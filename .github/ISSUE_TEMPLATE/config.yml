@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Console or tool bug
+    url: https://github.com/hocuspocket/starter-esp32-s3/issues/new?template=bug.yml
+    about: Report console, compiler and starter tool bugs in the starter tracker.
+  - name: Private vulnerability report
+    url: https://github.com/hocuspocket/hocuspocket/security/advisories/new
+    about: Report security vulnerabilities privately.

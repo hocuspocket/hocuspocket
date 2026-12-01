@@ -1,0 +1,13 @@
+name: Question
+description: Ask about the project.
+body:
+- type: markdown
+  attributes:
+    value: An AI agent may read and label this issue; people decide.
+- type: textarea
+  id: question
+  attributes:
+    label: What would you like to know?
+    description: Include the document you read and what needs explaining.
+  validations:
+    required: true
