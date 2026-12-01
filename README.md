@@ -19,7 +19,7 @@ Today there is a starter with two sample games, Scarf Trick and Curtain Call, wh
 - [portal](https://github.com/hocuspocket/portal): empty today. It will be the website where people browse those listings, play the games and install them over USB. It will link to GitHub and host no game.
 - [hocuspocket](https://github.com/hocuspocket/hocuspocket): this repository. It explains the project and points to the others.
 
-One private repository, `infrastructure`, holds the machine setup and the secrets. How the project is run is said in public. The credentials are not.
+One private repository, `infrastructure`, holds the machine setup and the secrets. How the project is run is described in public, and only the credentials stay private.
 
 ## Made with AI
 
