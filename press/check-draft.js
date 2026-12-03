@@ -38,7 +38,8 @@ const ORDINALS = 'first second third fourth fifth sixth seventh eighth ninth ten
   .concat(TENS.map(t => t.replace(/y$/, 'ieth')), BIG.map(b => b + 'th'));
 const NUMBER_WORDS = new Set(UNITS.concat(TENS, BIG, ORDINALS, ['half', 'halves', 'once', 'twice', 'thrice']));
 /* A number written in words: each part of thirty-two, and a plural such as hundreds. */
-const numberParts = word => word.toLowerCase().split('-').filter(p => NUMBER_WORDS.has(p) || (p.endsWith('s') && NUMBER_WORDS.has(p.slice(0, -1))));
+const numberParts = word => word.toLowerCase().split('-').filter(p => NUMBER_WORDS.has(p) ||
+  (p.endsWith('s') && NUMBER_WORDS.has(p.slice(0, -1))) || (p.endsWith('ies') && NUMBER_WORDS.has(p.slice(0, -3) + 'y')));
 
 function vocabulary(facts, voice) {
   const numbers = new Set((facts.match(/\d+(?:\.\d+)?/g) || []));
@@ -61,12 +62,16 @@ function grepMatch(pattern, text) {
 }
 
 function check(draft, facts, voice, privateWords = []) {
+  // One form for each accented letter, in the draft and the patterns alike.
+  draft = draft.normalize('NFC');
   const v = vocabulary(facts, voice), problems = [];
   const say = (what, value) => { if (!problems.includes(what + ': ' + value)) problems.push(what + ': ' + value); };
   for (const [line, pattern] of privateWords) {
     // grep reads a line at a time, so the draft is also read as one line, for a name broken across two,
-    // and once more with every run of marks between words as one space, for **Jan** Kowalski or Jan-Kowalski.
-    const status = grepMatch(pattern, draft + '\n' + draft.replace(/\s+/g, ' ') + '\n' + draft.replace(/[^\p{L}\p{N}]+/gu, ' '));
+    // once more with every run of marks between words as one space, for **Jan** Kowalski or Jan-Kowalski,
+    // ...and with every mark between letters taken out, for Kowal-ski or a hidden soft hyphen.
+    const text = [draft, draft.replace(/\s+/g, ' '), draft.replace(/[^\p{L}\p{M}\p{N}]+/gu, ' '), draft.replace(/[^\p{L}\p{M}\p{N}\s]+/gu, '')].join('\n');
+    const status = grepMatch(pattern.normalize('NFC'), text);
     if (status === 0) say('a match for the private word list', 'line ' + line);
     else if (status !== 1) say('a private pattern grep could not read', 'line ' + line);
   }
@@ -81,7 +86,8 @@ function check(draft, facts, voice, privateWords = []) {
   }
   for (const m of body.matchAll(/@([A-Za-z0-9_](?:[A-Za-z0-9_.-]*[A-Za-z0-9_])?)/g)) if (!v.words.has(m[1])) say('a handle not in FACTS.md', '@' + m[1]);
   body = body.replace(/@[A-Za-z0-9_](?:[A-Za-z0-9_.-]*[A-Za-z0-9_])?/g, ' ');
-  for (const n of body.match(/\d+(?:\.\d+)?/g) || []) if (!v.numbers.has(n)) say('a number not in FACTS.md', n);
+  // Digits of any script, and fractions such as ½: FACTS.md writes its numbers in ASCII, so any other form is refused.
+  for (const n of body.match(/\p{N}+(?:\.\p{N}+)?/gu) || []) if (!v.numbers.has(n)) say('a number not in FACTS.md', n);
   // Sentences: split after . ! ? or a line break, so each sentence's first word is known.
   for (const sentence of body.split(/(?<=[.!?:])\s+|\n+/)) {
     const words = sentence.match(WORD) || [];

@@ -98,6 +98,19 @@ test('a private name split by markup or a hyphen is still a match', () => {
   assert.deepEqual(run('The ÉXAMPLE traders thing.', [[1, 'éxample traders']]), ['a match for the private word list: line 1']);
 });
 
+test('a private name split inside a word, or with its accent decomposed, is still a match', () => {
+  for (const draft of ['The Kow\u00ADalski thing.', 'The Kow\u200Balski thing.', 'The kowal-ski thing.'])
+    assert.deepEqual(run(draft, [[1, 'kowalski']]), ['a match for the private word list: line 1'], JSON.stringify(draft));
+  assert.deepEqual(run('Thanks, Jose\u0301.', [[1, 'jos\u00e9']]), ['a match for the private word list: line 1']);
+});
+
+test('plural tens and numerals in other scripts are numbers', () => {
+  assert.deepEqual(run('Games of the nineties.'), ['a number not in FACTS.md: nineties']);
+  assert.deepEqual(run('It took \u0663\u0662 days.'), ['a number not in FACTS.md: \u0663\u0662']);
+  assert.deepEqual(run('It took \uFF13\uFF12 days.'), ['a number not in FACTS.md: \uFF13\uFF12']);
+  assert.deepEqual(run('About \u00BD of it.'), ['a number not in FACTS.md: \u00BD']);
+});
+
 test('a word list with a byte order mark still works', () => {
   const { spawnSync } = require('node:child_process');
   const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'press-'));
