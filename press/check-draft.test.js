@@ -53,8 +53,12 @@ test('a long dash fails', () => {
   assert.deepEqual(run('Scarf Trick — the rabbit runs.'), ['a long dash: use a full stop, a comma or a colon']);
 });
 
-test('a private word fails, whatever its case', () => {
-  assert.deepEqual(run('Built at Examplecorp.', ['examplecorp']).filter(p => p.startsWith('a word')), ['a word that must never appear: examplecorp']);
+test('a private pattern fails, whatever the case, and only its line number is reported', () => {
+  const list = [[3, '(^|[^[:alnum:]])example[ -]?corp([^[:alnum:]]|$)']];
+  const problems = run('Built at Example-Corp.', list);
+  assert(problems.includes('a match for the private word list: line 3'), problems.join('; '));
+  assert(!problems.some(p => /example/i.test(p)), 'the word itself is printed nowhere: ' + problems.join('; '));
+  assert(!run('Built at examples.', list).some(p => p.startsWith('a match')), 'a longer word is not a match');
 });
 
 test('the command line exits 1 on a bad draft and 0 on a good one', () => {

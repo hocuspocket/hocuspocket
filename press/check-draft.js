@@ -11,12 +11,15 @@
  * in lower case, so a name cannot hide at the start of a sentence. A long dash
  * is refused, as VOICE.md says.
  *
- * --words names a private file of terms, one a line, that must never appear
- * (the owner's employer, for one). It is kept out of this public repository.
+ * --words names a private file of patterns that must never match: POSIX extended
+ * expressions, one a line, matched without regard to case, as the scrub gate's
+ * word list is (grep -E -i). A match is reported by its line number only, so
+ * the private word never reaches a log. The file is kept out of this repository.
  *
  * Exit 0 with "ok" when the draft passes; exit 1 with one line per problem. */
 const fs = require('node:fs');
 const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 
 const here = __dirname;
 const read = name => fs.readFileSync(path.join(here, name), 'utf8');
@@ -31,8 +34,17 @@ function vocabulary(facts, voice) {
 
 function check(draft, facts, voice, privateWords = []) {
   const v = vocabulary(facts, voice), problems = [];
-  const say = (what, value) => { if (!problems.includes(what + ': ' + value)) problems.push(what + ': ' + value); };
-  for (const term of privateWords) if (term && draft.toLowerCase().includes(term.toLowerCase())) say('a word that must never appear', term);
+  const hits = text => privateWords.filter(([, pattern]) => spawnSync('grep', ['-E', '-i', '-q', '--', pattern], { input: text }).status === 0);
+  // Any other problem that would print a private word prints nothing: the line number above says it.
+  const say = (what, value) => {
+    if (privateWords.length && what !== 'a match for the private word list' && hits(value).length) return;
+    if (!problems.includes(what + ': ' + value)) problems.push(what + ': ' + value);
+  };
+  for (const [line, pattern] of privateWords) {
+    const r = spawnSync('grep', ['-E', '-i', '-q', '--', pattern], { input: draft });
+    if (r.status === 0) say('a match for the private word list', 'line ' + line);
+    else if (r.status !== 1) say('a private pattern grep could not read', 'line ' + line);
+  }
   if (/[–—]/.test(draft)) say('a long dash', 'use a full stop, a comma or a colon');
   // Addresses first, then take them out, so their parts are not read as words.
   let body = draft;
@@ -65,7 +77,7 @@ if (require.main === module) {
   const at = args.indexOf('--words');
   const wordsFile = at >= 0 ? args.splice(at, 2)[1] : null;
   if (args.length !== 1) { console.error('Usage: node press/check-draft.js <draft> [--words <file>]'); process.exit(2); }
-  const privateWords = wordsFile ? fs.readFileSync(wordsFile, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')) : [];
+  const privateWords = wordsFile ? fs.readFileSync(wordsFile, 'utf8').split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => l.trim() && !l.trimStart().startsWith('#')) : [];
   const problems = check(fs.readFileSync(args[0], 'utf8'), read('FACTS.md'), read('VOICE.md'), privateWords);
   if (problems.length) { for (const p of problems) console.log(p); process.exit(1); }
   console.log('ok');
