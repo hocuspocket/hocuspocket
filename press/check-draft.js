@@ -31,9 +31,14 @@ const here = __dirname;
 const read = name => fs.readFileSync(path.join(here, name), 'utf8');
 
 const WORD = /[\p{L}\p{N}][\p{L}\p{N}.+-]*[\p{L}\p{N}]|[\p{L}\p{N}]/gu;
-const NUMBER_WORDS = new Set(('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen ' +
-  'sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion ' +
-  'dozen half once twice first second third fourth fifth sixth seventh eighth ninth tenth').split(' '));
+const UNITS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const BIG = 'hundred thousand million billion trillion dozen'.split(' ');
+const ORDINALS = 'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split(' ')
+  .concat(TENS.map(t => t.replace(/y$/, 'ieth')), BIG.map(b => b + 'th'));
+const NUMBER_WORDS = new Set(UNITS.concat(TENS, BIG, ORDINALS, ['half', 'halves', 'once', 'twice', 'thrice']));
+/* A number written in words: each part of thirty-two, and a plural such as hundreds. */
+const numberParts = word => word.toLowerCase().split('-').filter(p => NUMBER_WORDS.has(p) || (p.endsWith('s') && NUMBER_WORDS.has(p.slice(0, -1))));
 
 function vocabulary(facts, voice) {
   const numbers = new Set((facts.match(/\d+(?:\.\d+)?/g) || []));
@@ -50,7 +55,8 @@ function grepMatch(pattern, text) {
   try {
     const file = path.join(dir, 'draft.txt');
     fs.writeFileSync(file, text);
-    return spawnSync('grep', ['-E', '-i', '-q', '-f', '-', '--', file], { input: pattern + '\n' }).status;
+    // A UTF-8 locale, so -i folds case beyond ASCII.
+    return spawnSync('grep', ['-E', '-i', '-q', '-f', '-', '--', file], { input: pattern + '\n', env: Object.assign({}, process.env, { LC_ALL: 'C.UTF-8' }) }).status;
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -58,8 +64,9 @@ function check(draft, facts, voice, privateWords = []) {
   const v = vocabulary(facts, voice), problems = [];
   const say = (what, value) => { if (!problems.includes(what + ': ' + value)) problems.push(what + ': ' + value); };
   for (const [line, pattern] of privateWords) {
-    // grep reads a line at a time, so the draft is also read as one line, for a name broken across two.
-    const status = grepMatch(pattern, draft + '\n' + draft.replace(/\s+/g, ' '));
+    // grep reads a line at a time, so the draft is also read as one line, for a name broken across two,
+    // and once more with every run of marks between words as one space, for **Jan** Kowalski or Jan-Kowalski.
+    const status = grepMatch(pattern, draft + '\n' + draft.replace(/\s+/g, ' ') + '\n' + draft.replace(/[^\p{L}\p{N}]+/gu, ' '));
     if (status === 0) say('a match for the private word list', 'line ' + line);
     else if (status !== 1) say('a private pattern grep could not read', 'line ' + line);
   }
@@ -80,9 +87,10 @@ function check(draft, facts, voice, privateWords = []) {
     const words = sentence.match(WORD) || [];
     words.forEach((raw, i) => {
       const word = raw.replace(/\.+$/, '');
-      if (NUMBER_WORDS.has(word.toLowerCase()) && !v.factWords.has(word.toLowerCase())) return say('a number not in FACTS.md', word);
+      if (numberParts(word).some(p => !v.factWords.has(p))) return say('a number not in FACTS.md', word);
       const mixed = /\p{L}/u.test(word) && /\p{N}/u.test(word);
-      const capital = /^\p{Lu}/u.test(word) || /\p{Ll}\p{Lu}/u.test(word);
+      // A script with no capitals (王伟) gives no clue, so any word in one is read as a name.
+      const capital = /^\p{Lu}/u.test(word) || /\p{Ll}\p{Lu}/u.test(word) || /\p{Lo}/u.test(word);
       if (!mixed && !capital) return;
       if (/^\p{N}/u.test(word) && !/\p{L}/u.test(word)) return;
       if (i === 0 && !mixed && !/\p{Ll}\p{Lu}/u.test(word) && v.lower.has(word.toLowerCase())) return;
@@ -98,7 +106,7 @@ if (require.main === module) {
   const at = args.indexOf('--words');
   const wordsFile = at >= 0 ? args.splice(at, 2)[1] : null;
   if (args.length !== 1) { console.error('Usage: node press/check-draft.js <draft> [--words <file>]'); process.exit(2); }
-  const privateWords = wordsFile ? fs.readFileSync(wordsFile, 'utf8').split(/\r?\n/).map((l, i) => [i + 1, l]).filter(([, l]) => l.trim() && !l.trimStart().startsWith('#')) : [];
+  const privateWords = wordsFile ? fs.readFileSync(wordsFile, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).map((l, i) => [i + 1, l]).filter(([, l]) => l.trim() && !l.trimStart().startsWith('#')) : [];
   const problems = check(fs.readFileSync(args[0], 'utf8'), read('FACTS.md'), read('VOICE.md'), privateWords);
   if (problems.length) { for (const p of problems) console.log(p); process.exit(1); }
   console.log('ok');
