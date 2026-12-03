@@ -61,6 +61,27 @@ test('a private pattern fails, whatever the case, and only its line number is re
   assert(!run('Built at examples.', list).some(p => p.startsWith('a match')), 'a longer word is not a match');
 });
 
+test('a private name of several words is reported by its line only, and nothing else is said', () => {
+  const problems = run('I work at Example Traders by day, since 2019.', [[3, 'example traders']]);
+  assert.deepEqual(problems, ['a match for the private word list: line 3']);
+});
+
+test('a name in any alphabet counts as a name', () => {
+  assert.deepEqual(run('It was built by Łukasz.'), ['a name not in FACTS.md: Łukasz']);
+  assert.deepEqual(run('Merci à Zoë.'), ['a name not in FACTS.md: Merci', 'a name not in FACTS.md: Zoë']);
+});
+
+test('a number written as a word must be in FACTS.md', () => {
+  assert.deepEqual(run('We ship twelve games.'), ['a number not in FACTS.md: twelve']);
+  assert.deepEqual(run('The starter has two sample games.'), []);
+});
+
+test('a private pattern never appears in a command line', () => {
+  const src = fs.readFileSync(path.join(__dirname, 'check-draft.js'), 'utf8');
+  assert.match(src, /'-f', '-'/);
+  assert(!/spawnSync\('grep', \[[^\]]*pattern/.test(src), 'a pattern is passed as an argument');
+});
+
 test('the command line exits 1 on a bad draft and 0 on a good one', () => {
   const { spawnSync } = require('node:child_process');
   const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'press-'));
