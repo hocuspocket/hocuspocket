@@ -58,7 +58,8 @@ function check(draft, facts, voice, privateWords = []) {
   const v = vocabulary(facts, voice), problems = [];
   const say = (what, value) => { if (!problems.includes(what + ': ' + value)) problems.push(what + ': ' + value); };
   for (const [line, pattern] of privateWords) {
-    const status = grepMatch(pattern, draft);
+    // grep reads a line at a time, so the draft is also read as one line, for a name broken across two.
+    const status = grepMatch(pattern, draft + '\n' + draft.replace(/\s+/g, ' '));
     if (status === 0) say('a match for the private word list', 'line ' + line);
     else if (status !== 1) say('a private pattern grep could not read', 'line ' + line);
   }
@@ -97,7 +98,7 @@ if (require.main === module) {
   const at = args.indexOf('--words');
   const wordsFile = at >= 0 ? args.splice(at, 2)[1] : null;
   if (args.length !== 1) { console.error('Usage: node press/check-draft.js <draft> [--words <file>]'); process.exit(2); }
-  const privateWords = wordsFile ? fs.readFileSync(wordsFile, 'utf8').split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => l.trim() && !l.trimStart().startsWith('#')) : [];
+  const privateWords = wordsFile ? fs.readFileSync(wordsFile, 'utf8').split(/\r?\n/).map((l, i) => [i + 1, l]).filter(([, l]) => l.trim() && !l.trimStart().startsWith('#')) : [];
   const problems = check(fs.readFileSync(args[0], 'utf8'), read('FACTS.md'), read('VOICE.md'), privateWords);
   if (problems.length) { for (const p of problems) console.log(p); process.exit(1); }
   console.log('ok');

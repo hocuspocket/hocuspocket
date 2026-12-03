@@ -66,6 +66,22 @@ test('a private name of several words is reported by its line only, and nothing 
   assert.deepEqual(problems, ['a match for the private word list: line 3']);
 });
 
+test('a private name broken across two lines is still a match', () => {
+  assert.deepEqual(run('I met Example\nTraders today.', [[2, 'example traders']]), ['a match for the private word list: line 2']);
+});
+
+test('a word list saved with Windows line ends still works', () => {
+  const { spawnSync } = require('node:child_process');
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'press-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'words.txt'), '# private\r\nquietfox\r\n');
+    fs.writeFileSync(path.join(dir, 'draft.txt'), 'The quietfox runs.\n');
+    const r = spawnSync(process.execPath, [path.join(__dirname, 'check-draft.js'), path.join(dir, 'draft.txt'), '--words', path.join(dir, 'words.txt')], { encoding: 'utf8' });
+    assert.equal(r.status, 1);
+    assert.equal(r.stdout, 'a match for the private word list: line 2\n');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('a name in any alphabet counts as a name', () => {
   assert.deepEqual(run('It was built by Łukasz.'), ['a name not in FACTS.md: Łukasz']);
   assert.deepEqual(run('Merci à Zoë.'), ['a name not in FACTS.md: Merci', 'a name not in FACTS.md: Zoë']);
