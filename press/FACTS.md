@@ -1,0 +1,98 @@
+# What a post may say
+
+Every claim a post, a release note or a reply makes about Hocus Pocket is on this list, with the file or page that proves it. If a claim is not here, it does not go out. Add it here first, with its source, in a change the owner approves.
+
+`node press/check-draft.js <draft>` refuses a draft with a number or a name that is not on this page (see the end).
+
+Sources are files in the starter, [hocuspocket/starter-esp32-s3](https://github.com/hocuspocket/starter-esp32-s3), at commit `91a7196a0deb`, unless another repository is named. Checked on 2026-12-03.
+
+## The console
+
+| Claim | Source |
+| --- | --- |
+| Hocus Pocket is an open pocket console that you build yourself, on an ESP32-S3. | front door `README.md` |
+| The screen is 320 by 240, with 256 colours from a palette. | `README.md`, the console table |
+| It runs at 60 ticks a second, and has no other clock. | `README.md` |
+| Sound is four chip channels and one music stream. | `README.md` |
+| There are ten buttons: a D-pad, A, B, C, D, Start and Select. | `README.md` |
+| A cartridge has 256 bytes to save in. | `README.md` |
+| Games use whole numbers only, with 24.8 fixed point for positions. | `README.md` |
+| The chip is an ESP32-S3 with 16 MB of flash and 8 MB of PSRAM. | `README.md`; `firmware/sdkconfig.defaults` |
+| The firmware builds for two boards: the LCDWIKI ES3N28P and the ESP32-S3 DevKitC. | front door `README.md`; `docs/BUILDING-FIRMWARE.md` |
+| The firmware image is 0.74 MB for the ES3N28P and 0.58 MB for the DevKitC. | `docs/BUILDING-FIRMWARE.md` |
+
+## Making a game
+
+| Claim | Source |
+| --- | --- |
+| A game is one JavaScript file. It plays in a browser as it is, and the starter's compiler turns the same file into C for the console. | front door `README.md` |
+| A recording of the same button presses gives the same frames in the browser and on the console, and the tests hold every game to that. | `README.md` |
+| You make a game by forking the starter and asking an AI agent, or by writing it by hand. | front door `README.md` |
+| The Spellbook describes the whole console to an AI agent, and `AGENTS.md` tells an agent how to work in the starter. | `spellbook/SPELLBOOK.md`; `AGENTS.md` |
+| `npm test` checks that a game compiles and that its recording gives the same result in JavaScript, in C and in a real browser. | front door `README.md` |
+| `tools/clip.js` makes a game's video, GIF and posters from its recording, and the same recording gives the same files. | starter `tools/clip.js`, `tools/clip-check.js` (not yet on GitHub) |
+| An agent can use the starter's tools over MCP: compile, replay, shot, tape and check. | starter `tools/mcp.js`, `tools/mcp-check.js` (not yet on GitHub) |
+
+## The games
+
+| Claim | Source |
+| --- | --- |
+| The starter has two sample games, Scarf Trick and Curtain Call. | `README.md` |
+| Scarf Trick: the rabbit runs, the scarf follows. | `games/scarf-trick/cart.json` |
+| Curtain Call: bring down the whole silk wall. | `games/curtain-call/cart.json` |
+| Scarf Trick was written by Claude (Anthropic) in Claude Code, directed by komsky. | `CREDITS.md` |
+| Curtain Call was written by Claude Sonnet (Anthropic) in Claude Code, in one pass, from the Spellbook alone, as the first test of that document. | `CREDITS.md` |
+| The sample games are under MIT-0. | front door `README.md` |
+
+## Made with AI
+
+| Claim | Source |
+| --- | --- |
+| We are proud to build Hocus Pocket with AI. Models write a great deal of the code, the documents and the games. People decide what gets made, test it and answer for it. | front door `README.md` |
+| Every game says what made it, under `made_with` in its `cart.json`. | front door `README.md` |
+| The replay, tape and picture tools, the starter standard, `AGENTS.md` and the Spellbook were written by Claude (Anthropic) in Claude Code. | `CREDITS.md` |
+| The security policy, the maintainers file, the issue forms and the pull request template were written by GPT-6 Astra (OpenAI) in Codex, briefed and checked by Claude. | `CREDITS.md` |
+| The console's engine was written before the repository began, by graemejob, komsky and socreative. | `CREDITS.md` |
+
+People are named only as `CREDITS.md` names them, by handle, and only for the part it credits them with. Each person decides how they are named; until they have, the handle stands in (`CREDITS.md`).
+
+## The portal
+
+| Claim | Source |
+| --- | --- |
+| hocuspocket.com plays each game straight from its repository on GitHub, at a pinned commit, and keeps no copy. | portal `README.md` (live once the portal's commits are pushed) |
+| Your browser checks every file of a game against its SHA-256 before a sealed player, with no network, runs it. | portal `README.md` (live once pushed) |
+| The portal's code is under AGPL-3.0. | front door `README.md`; portal `LICENSE` |
+
+## Licences
+
+| Claim | Source |
+| --- | --- |
+| Project code, except the portal and the sample games, is under Apache-2.0. | front door `README.md` |
+| Hardware files are under CERN-OHL-W v2. | front door `README.md` |
+| Documents outside the hardware folder are under CC BY 4.0. | front door `README.md` |
+| Your game's licence is your choice. | front door `README.md` |
+
+## Not yet, said plainly
+
+A post may say these are not done. It may not say or suggest that they are.
+
+| Not yet | Source |
+| --- | --- |
+| This starter has not been flashed to a board yet. | `README.md`, status |
+| There is no console for sale, and no price. | front door `README.md` |
+| The case files, the wiring guide and the parts list are not in the starter yet. | front door `README.md` |
+| Installing from the portal with one click is not built. | front door `README.md` |
+| The catalogue does not take listings yet. | front door `README.md` |
+| The console's actual size is not recorded. | portal front page |
+
+## Never
+
+- **The owner's employer**, by name, logo, product, building, lanyard, screen or voice. Rendered clips cannot show it; filmed ones are checked by the scrub gate and by the owner before they go.
+- **A person's face or name** that is not on this page, and no one's private details.
+- **Other handhelds** run down or compared unkindly. Name one only to credit it.
+- **A date** for anything not yet done, a price, a sales figure, a number of users or a quote nobody gave.
+
+## For the check
+
+These terms are used in posts in their ordinary sense: Hocus Pocket, GitHub, Pages, MCP, Bluesky, Mastodon, YouTube, LinkedIn, British, English, ESP32, USB, SD, LCD, JSON, PNG, GIF, MP4, API, AI, C.
