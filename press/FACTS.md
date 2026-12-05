@@ -56,6 +56,7 @@ Sources here are files in [hocuspocket/arcade](https://github.com/hocuspocket/ar
 | The arcade has eight games about UK tax and accounting: Red Tape, Paper Storm, Mileage Allowance, Tax Patrol, Final Demand, Shoebox, Ledger-on-Sea and Goal Seek. | `README.md`; `hocus.json` |
 | The arcade's games, their art and their music are under CC BY-NC 4.0. | `LICENSE`; `NOTICE` |
 | hocuspocket.com plays all eleven games: three from the starter and eight from the arcade. | portal `games.json`; hocuspocket.com |
+| The arcade's firmware has all eight of its games in C, one cartridge slot each. Red Tape played its four seasons through on an ES3N28P on 5 December 2026, with its story paintings, read from the console's SD card. | `firmware/README.md`; `docs/PORTS.md`, 01; both at commit `caed43ebe559` |
 | Red Tape: Tally Marsh against the tax office. A brawler, by socreative. | `games/red-tape/cart.json`; `README.md` |
 | Paper Storm: fly a tax drone over London, file the schemes. A vertical shooter, by socreative. | `games/paper-storm/cart.json`; `README.md` |
 | Mileage Allowance: top-down racing against the tax fleet, by komsky. | `games/mileage/cart.json` |
