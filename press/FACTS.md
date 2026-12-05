@@ -44,6 +44,30 @@ Sources are files in the starter, [hocuspocket/starter-esp32-s3](https://github.
 | Curtain Call was written by Claude Sonnet (Anthropic) in Claude Code, in one pass, from the Spellbook alone, as the first test of that document. | `CREDITS.md` |
 | The sample games are under MIT-0. | front door `README.md` |
 
+## The arcade
+
+Sources here are files in [hocuspocket/arcade](https://github.com/hocuspocket/arcade) at commit `fe46d33bd3fd`.
+
+| Claim | Source |
+| --- | --- |
+| The arcade has eight games about UK tax and accounting: Red Tape, Paper Storm, Mileage Allowance, Tax Patrol, Final Demand, Shoebox, Ledger-on-Sea and Goal Seek. | `README.md`; `hocus.json` |
+| The arcade's games, their art and their music are under CC BY-NC 4.0. | `LICENSE`; `NOTICE` |
+| hocuspocket.com plays all ten games: two from the starter and eight from the arcade. | portal `games.json`; hocuspocket.com |
+| Red Tape: Tally Marsh against the tax office. A brawler, by socreative. | `games/red-tape/cart.json`; `README.md` |
+| Paper Storm: fly a tax drone over London, file the schemes. A vertical shooter, by socreative. | `games/paper-storm/cart.json`; `README.md` |
+| Mileage Allowance: top-down racing against the tax fleet, by komsky. | `games/mileage/cart.json` |
+| Tax Patrol: fly the lakes and collect the tax returns, by socreative. | `games/tax-patrol/cart.json` |
+| Final Demand: fight HMRC's escalation letters, one by one. A one-on-one fighting game with original fighters and bloodless finishers, by komsky and socreative. | `games/final-demand/cart.json`; `README.md` |
+| Shoebox: Self Assessment, one receipt at a time. A maze game, by socreative and komsky. | `games/shoebox/cart.json`; `README.md` |
+| Ledger-on-Sea: nothing to declare. An open seaside town to drive round in 3D, by socreative. | `games/ledger-on-sea/cart.json`; `README.md` |
+| Goal Seek: six-a-side football against the schemes, by socreative. | `games/goal-seek/cart.json` |
+| All eight were written by Claude (Anthropic) in Claude Code. | each `cart.json`, `made_with` |
+| Final Demand also used Codex (OpenAI), including its image generation tool, and Nano Banana Pro (Google) for some of its paintings. | `games/final-demand/cart.json` |
+| Red Tape's key art and story paintings were made with Nano Banana Pro (Google). | `games/red-tape/cart.json` |
+| Paper Storm's painted bosses, drone and schemes were made with the Nano Banana image model (Google), through Higgsfield. | `games/paper-storm/cart.json` |
+| The music of Red Tape, Paper Storm, Tax Patrol and Shoebox was made with Suno. | each `cart.json`, `music`; `NOTICE` |
+| Final Demand's score was synthesised offline by a script in the repository, with no samples. | `games/final-demand/cart.json`, `music` |
+
 ## Made with AI
 
 | Claim | Source |
@@ -60,7 +84,7 @@ People are named only as `CREDITS.md` names them, by handle, and only for the pa
 
 | Claim | Source |
 | --- | --- |
-| hocuspocket.com plays each game straight from its repository on GitHub, at a pinned commit, and keeps no copy. | portal `README.md`; hocuspocket.com |
+| hocuspocket.com plays each game straight from its repository on GitHub, at a pinned commit, and keeps no copy. | portal `README.md`; [hocuspocket.com](https://hocuspocket.com) |
 | Your browser checks every file of a game against its SHA-256 before a sealed player, with no network, runs it. | portal `README.md`; hocuspocket.com |
 | hocuspocket.com/install installs the console's firmware from Chrome or Edge over USB, for the ES3N28P and the DevKitC. | portal `README.md`; hocuspocket.com/install |
 | Before the installer gets a firmware file, your browser checks its SHA-256, and a changed file is refused. | portal `README.md`, `tools/check-site.js` |

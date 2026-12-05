@@ -2,7 +2,7 @@
 
 Hocus Pocket is an open pocket console that you build yourself, on an ESP32-S3, and a way of making games for it with an AI agent. One JavaScript file is the game. It plays in a browser as it is, and the starter's compiler turns the same file into C for the console.
 
-Today there is a starter with two sample games, Scarf Trick and Curtain Call, which pass its tests. The firmware builds for two boards, the LCDWIKI ES3N28P and the ESP32-S3 DevKitC, and this starter has not been flashed to either of them yet. The case files, the wiring guide and the parts list have not been brought into the starter's hardware folder. The portal, [hocuspocket.com](https://hocuspocket.com), plays both games in the browser and installs the starter's first firmware release, v0.1.1, over USB. There is no console for sale.
+Today there is a starter with two sample games, Scarf Trick and Curtain Call, which pass its tests. The firmware builds for two boards, the LCDWIKI ES3N28P and the ESP32-S3 DevKitC, and this starter has not been flashed to either of them yet. The case files, the wiring guide and the parts list have not been brought into the starter's hardware folder. The [arcade](https://github.com/hocuspocket/arcade) adds eight games about UK tax and accounting, under CC BY-NC 4.0. The portal, [hocuspocket.com](https://hocuspocket.com), plays all ten in the browser and installs the starter's first firmware release, v0.1.1, over USB. There is no console for sale.
 
 ## Make a game
 
@@ -15,6 +15,7 @@ Today there is a starter with two sample games, Scarf Trick and Curtain Call, wh
 ## Where everything lives
 
 - [starter-esp32-s3](https://github.com/hocuspocket/starter-esp32-s3): fork this to make a game, play it on your own machine and build firmware.
+- [arcade](https://github.com/hocuspocket/arcade): eight games about UK tax and accounting by socreative and komsky, with their console cartridges, art and music.
 - [catalogue](https://github.com/hocuspocket/catalogue): empty today. It will hold reviewed links to repositories with games, resources and mocks, and the checks a listing has to pass.
 - [portal](https://github.com/hocuspocket/portal): the code of [hocuspocket.com](https://hocuspocket.com), which plays each game from its repository at a pinned commit and installs the console's firmware over USB. It hosts no game. Listings from other people are not open yet.
 - [hocuspocket](https://github.com/hocuspocket/hocuspocket): this repository. It explains the project and points to the others.
@@ -36,6 +37,7 @@ Every game says what made it, under `made_with` in its `cart.json`. [CREDITS.md]
 | Hardware files | CERN-OHL-W v2 |
 | Documents outside the hardware folder | CC BY 4.0 |
 | The starter's sample games | MIT-0 |
+| The arcade's games, their art and music | CC BY-NC 4.0 |
 | Your game | Your choice |
 
 The [starter README](https://github.com/hocuspocket/starter-esp32-s3/blob/main/README.md) has the detail. The name and the logo have their own [rules](https://github.com/hocuspocket/starter-esp32-s3/blob/main/TRADEMARKS.md).
