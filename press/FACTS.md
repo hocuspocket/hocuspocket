@@ -4,7 +4,7 @@ Every claim a post, a release note or a reply makes about Hocus Pocket is on thi
 
 `node press/check-draft.js <draft>` refuses a draft with a number or a name that is not on this page (see the end).
 
-Sources are files in the starter, [hocuspocket/starter-esp32-s3](https://github.com/hocuspocket/starter-esp32-s3), at release v0.1.1 (commit `80d109fcb0cb`), unless another repository is named. Checked on 2026-12-05.
+Sources are files in the starter, [hocuspocket/starter-esp32-s3](https://github.com/hocuspocket/starter-esp32-s3), at release v0.3.1 (commit `2fc6cdea7fd6`), unless another repository is named. Checked on 2026-12-05.
 
 ## The console
 
@@ -20,6 +20,7 @@ Sources are files in the starter, [hocuspocket/starter-esp32-s3](https://github.
 | The chip is an ESP32-S3 with 16 MB of flash and 8 MB of PSRAM. | `README.md`; `firmware/sdkconfig.defaults` |
 | The firmware builds for two boards: the LCDWIKI ES3N28P and the ESP32-S3 DevKitC. | front door `README.md`; `docs/BUILDING-FIRMWARE.md` |
 | The firmware image is 0.74 MB for the ES3N28P and 0.58 MB for the DevKitC. | `docs/BUILDING-FIRMWARE.md` |
+| The starter was first flashed to a board, an ES3N28P, on 5 December 2026. Its menu, Scarf Trick's title and Scarf Trick's whole recording matched the emulator there. | `README.md`, status; `docs/BUILDING-FIRMWARE.md` |
 
 ## Making a game
 
@@ -37,11 +38,13 @@ Sources are files in the starter, [hocuspocket/starter-esp32-s3](https://github.
 
 | Claim | Source |
 | --- | --- |
-| The starter has two sample games, Scarf Trick and Curtain Call. | `README.md` |
+| The starter has three sample games: Scarf Trick, Curtain Call and Encore. | `README.md` |
 | Scarf Trick: the rabbit runs, the scarf follows. | `games/scarf-trick/cart.json` |
 | Curtain Call: bring down the whole silk wall. | `games/curtain-call/cart.json` |
+| Encore: chain the silks, wall after wall. It is Curtain Call with a chain bonus and a new shape for every wall. | `games/encore/cart.json`; `README.md` |
 | Scarf Trick was written by Claude (Anthropic) in Claude Code, directed by komsky. | `CREDITS.md` |
 | Curtain Call was written by Claude Sonnet (Anthropic) in Claude Code, in one pass, from the Spellbook alone, as the first test of that document. | `CREDITS.md` |
+| Encore's chain bonus, wall shapes and blue curtain were made by Claude Opus (Anthropic) in Claude Code, directed by komsky; the rest is Curtain Call's. | `CREDITS.md` |
 | The sample games are under MIT-0. | front door `README.md` |
 
 ## The arcade
@@ -52,7 +55,7 @@ Sources here are files in [hocuspocket/arcade](https://github.com/hocuspocket/ar
 | --- | --- |
 | The arcade has eight games about UK tax and accounting: Red Tape, Paper Storm, Mileage Allowance, Tax Patrol, Final Demand, Shoebox, Ledger-on-Sea and Goal Seek. | `README.md`; `hocus.json` |
 | The arcade's games, their art and their music are under CC BY-NC 4.0. | `LICENSE`; `NOTICE` |
-| hocuspocket.com plays all ten games: two from the starter and eight from the arcade. | portal `games.json`; hocuspocket.com |
+| hocuspocket.com plays all eleven games: three from the starter and eight from the arcade. | portal `games.json`; hocuspocket.com |
 | Red Tape: Tally Marsh against the tax office. A brawler, by socreative. | `games/red-tape/cart.json`; `README.md` |
 | Paper Storm: fly a tax drone over London, file the schemes. A vertical shooter, by socreative. | `games/paper-storm/cart.json`; `README.md` |
 | Mileage Allowance: top-down racing against the tax fleet, by komsky. | `games/mileage/cart.json` |
@@ -106,7 +109,7 @@ A post may say these are not done. It may not say or suggest that they are.
 
 | Not yet | Source |
 | --- | --- |
-| This starter has not been flashed to a board yet. | `README.md`, status |
+| The starter has not run on the ESP32-S3 DevKitC yet. | `README.md`, status |
 | There is no console for sale, and no price. | front door `README.md` |
 | The case files, the wiring guide and the parts list are not in the starter yet. | front door `README.md` |
 | Nobody has installed the firmware from hocuspocket.com/install on a real board yet. | front door `README.md`; hocuspocket.com/install |
