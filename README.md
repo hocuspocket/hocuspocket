@@ -2,21 +2,21 @@
 
 Hocus Pocket is an open pocket console that you build yourself, on an ESP32-S3, and a way of making games for it with an AI agent. One JavaScript file is the game. It plays in a browser as it is, and the starter's compiler turns the same file into C for the console.
 
-Today there is a starter with two sample games, Scarf Trick and Curtain Call, which pass its tests. The firmware builds for two boards, the LCDWIKI ES3N28P and the ESP32-S3 DevKitC, and this starter has not been flashed to either of them yet. The case files, the wiring guide and the parts list have not been brought into the starter's hardware folder. There is no portal and no console for sale.
+Today there is a starter with two sample games, Scarf Trick and Curtain Call, which pass its tests. The firmware builds for two boards, the LCDWIKI ES3N28P and the ESP32-S3 DevKitC, and this starter has not been flashed to either of them yet. The case files, the wiring guide and the parts list have not been brought into the starter's hardware folder. The portal, [hocuspocket.com](https://hocuspocket.com), plays both games in the browser and installs the starter's first firmware release, v0.1.1, over USB. There is no console for sale.
 
 ## Make a game
 
 1. Fork the [ESP32-S3 starter](https://github.com/hocuspocket/starter-esp32-s3). Your game lives there, beside the tools that build it.
 2. Ask your agent for a game. Point it at [AGENTS.md](https://github.com/hocuspocket/starter-esp32-s3/blob/main/AGENTS.md) and the [Spellbook](https://github.com/hocuspocket/starter-esp32-s3/blob/main/spellbook/SPELLBOOK.md), which describes the console and the small part of JavaScript it accepts. You can write the game by hand too.
 3. Play it in the browser. The [starter README](https://github.com/hocuspocket/starter-esp32-s3/blob/main/README.md) says how to run it on your own machine. `npm test` checks that the game compiles and that a recording of its play gives the same result in JavaScript, in C and in a real browser. Then look at it yourself, because a test cannot tell whether a game is any good.
-4. Put it on a console. The [firmware guide](https://github.com/hocuspocket/starter-esp32-s3/blob/main/docs/BUILDING-FIRMWARE.md) covers building and flashing over USB. The build works today, and trying this starter on a board is still to do. Installing from a portal with one click is not built.
-5. Share your repository. Choose your game's licence first. The catalogue will take a listing as a pull request that a maintainer reads and merges. It is not open yet, and neither is the workflow that publishes a fork's playable page and firmware.
+4. Put it on a console. The [firmware guide](https://github.com/hocuspocket/starter-esp32-s3/blob/main/docs/BUILDING-FIRMWARE.md) covers building and flashing over USB. The build works today, and trying this starter on a board is still to do. [hocuspocket.com/install](https://hocuspocket.com/install/) installs the starter's latest release from Chrome or Edge, after checking every file in the browser; nobody has tried that on a real board yet either.
+5. Share your repository. Choose your game's licence first. The catalogue will take a listing as a pull request that a maintainer reads and merges. It is not open yet. The starter's `publish.yml` publishes a fork's playable page and firmware on GitHub Pages; no fork has run it yet.
 
 ## Where everything lives
 
 - [starter-esp32-s3](https://github.com/hocuspocket/starter-esp32-s3): fork this to make a game, play it on your own machine and build firmware.
 - [catalogue](https://github.com/hocuspocket/catalogue): empty today. It will hold reviewed links to repositories with games, resources and mocks, and the checks a listing has to pass.
-- [portal](https://github.com/hocuspocket/portal): empty today. It will be the website where people browse those listings, play the games and install them over USB. It will link to GitHub and host no game.
+- [portal](https://github.com/hocuspocket/portal): the code of [hocuspocket.com](https://hocuspocket.com), which plays each game from its repository at a pinned commit and installs the console's firmware over USB. It hosts no game. Listings from other people are not open yet.
 - [hocuspocket](https://github.com/hocuspocket/hocuspocket): this repository. It explains the project and points to the others.
 
 One private repository, `infrastructure`, holds the machine setup and the secrets. How the project is run is described in public, and only the credentials stay private.
@@ -32,7 +32,7 @@ Every game says what made it, under `made_with` in its `cart.json`. [CREDITS.md]
 | What | Licence |
 |---|---|
 | Project code, except the portal and the sample games | Apache-2.0 |
-| The portal, when it is built | AGPL-3.0 |
+| The portal | AGPL-3.0 |
 | Hardware files | CERN-OHL-W v2 |
 | Documents outside the hardware folder | CC BY 4.0 |
 | The starter's sample games | MIT-0 |

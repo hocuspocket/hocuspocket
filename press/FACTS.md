@@ -4,7 +4,7 @@ Every claim a post, a release note or a reply makes about Hocus Pocket is on thi
 
 `node press/check-draft.js <draft>` refuses a draft with a number or a name that is not on this page (see the end).
 
-Sources are files in the starter, [hocuspocket/starter-esp32-s3](https://github.com/hocuspocket/starter-esp32-s3), at commit `91a7196a0deb`, unless another repository is named. Checked on 2026-12-03.
+Sources are files in the starter, [hocuspocket/starter-esp32-s3](https://github.com/hocuspocket/starter-esp32-s3), at release v0.1.1 (commit `80d109fcb0cb`), unless another repository is named. Checked on 2026-12-05.
 
 ## The console
 
@@ -30,8 +30,8 @@ Sources are files in the starter, [hocuspocket/starter-esp32-s3](https://github.
 | You make a game by forking the starter and asking an AI agent, or by writing it by hand. | front door `README.md` |
 | The Spellbook describes the whole console to an AI agent, and `AGENTS.md` tells an agent how to work in the starter. | `spellbook/SPELLBOOK.md`; `AGENTS.md` |
 | `npm test` checks that a game compiles and that its recording gives the same result in JavaScript, in C and in a real browser. | front door `README.md` |
-| `tools/clip.js` makes a game's video, GIF and posters from its recording, and the same recording gives the same files. | starter `tools/clip.js`, `tools/clip-check.js` (not yet on GitHub) |
-| An agent can use the starter's tools over MCP: compile, replay, shot, tape and check. | starter `tools/mcp.js`, `tools/mcp-check.js` (not yet on GitHub) |
+| `tools/clip.js` makes a game's video, GIF and posters from its recording, and the same recording gives the same files. | starter `tools/clip.js`, `tools/clip-check.js` |
+| An agent can use the starter's tools over MCP: compile, replay, shot, tape and check. | starter `tools/mcp.js`, `tools/mcp-check.js` |
 
 ## The games
 
@@ -60,8 +60,11 @@ People are named only as `CREDITS.md` names them, by handle, and only for the pa
 
 | Claim | Source |
 | --- | --- |
-| hocuspocket.com plays each game straight from its repository on GitHub, at a pinned commit, and keeps no copy. | portal `README.md` (live once the portal's commits are pushed) |
-| Your browser checks every file of a game against its SHA-256 before a sealed player, with no network, runs it. | portal `README.md` (live once pushed) |
+| hocuspocket.com plays each game straight from its repository on GitHub, at a pinned commit, and keeps no copy. | portal `README.md`; hocuspocket.com |
+| Your browser checks every file of a game against its SHA-256 before a sealed player, with no network, runs it. | portal `README.md`; hocuspocket.com |
+| hocuspocket.com/install installs the console's firmware from Chrome or Edge over USB, for the ES3N28P and the DevKitC. | portal `README.md`; hocuspocket.com/install |
+| Before the installer gets a firmware file, your browser checks its SHA-256, and a changed file is refused. | portal `README.md`, `tools/check-site.js` |
+| The starter's first release is v0.1.1. Its firmware was built on GitHub's own machines and signed there, with an attestation that names the commit. | starter release v0.1.1; `.github/workflows/firmware.yml` |
 | The portal's code is under AGPL-3.0. | front door `README.md`; portal `LICENSE` |
 
 ## Licences
@@ -82,7 +85,7 @@ A post may say these are not done. It may not say or suggest that they are.
 | This starter has not been flashed to a board yet. | `README.md`, status |
 | There is no console for sale, and no price. | front door `README.md` |
 | The case files, the wiring guide and the parts list are not in the starter yet. | front door `README.md` |
-| Installing from the portal with one click is not built. | front door `README.md` |
+| Nobody has installed the firmware from hocuspocket.com/install on a real board yet. | front door `README.md`; hocuspocket.com/install |
 | The catalogue does not take listings yet. | front door `README.md` |
 | The console's actual size is not recorded. | portal front page |
 
